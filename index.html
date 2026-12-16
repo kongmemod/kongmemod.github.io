@@ -184,6 +184,54 @@ header{padding-inline:12px}
 #menu #snow-switch{border-top:1px solid var(--line)}
 #menu{overflow:auto}
 @media(max-width:420px){.noticebody{padding:13px 15px}.noticehead{padding:14px 15px}.noticefoot{padding:12px 15px}.alertline{font-size:.857rem;margin-bottom:16px}.alertline span b{display:block}.helpbar{gap:3px 12px}.quick{font-size:.86rem}}
+.free-event .charm{--size:46px;display:inline-grid;vertical-align:middle;place-items:center;width:var(--size);height:var(--size);position:relative;flex:none;isolation:isolate;perspective:240px;pointer-events:none}
+.free-event .charm svg{width:100%;height:100%;stroke:none;filter:drop-shadow(0 2px 1px #9d4b0629);animation:soar 3.8s ease-in-out infinite;animation-delay:var(--lag,0s)}
+.charm::before,.charm::after,.glint{content:"";position:absolute;width:24%;height:27%;background:#ffbf1f;clip-path:polygon(50% 0,62% 35%,100% 50%,62% 63%,50% 100%,38% 63%,0 50%,38% 35%);animation:twinkle 2.1s ease-in-out infinite;animation-delay:var(--lag,0s);z-index:1}
+.charm::before{top:10%;left:8%}.charm::after{bottom:9%;right:6%;background:#69c5ff;animation-delay:calc(var(--lag,0s) - 1s);width:19%;height:22%}
+.charm .glint{top:1%;right:19%;width:18%;height:21%;background:white;animation-delay:calc(var(--lag,0s) - .4s)}
+@keyframes soar{0%,100%{transform:translateY(2%) rotate(-4deg)}26%{transform:translateY(-5%) rotate(6deg)}48%{transform:translateY(1%) rotate(-5deg)}60%{transform:translateY(-7%) rotate(5deg) rotateY(0)}75%{transform:translateY(-3%) rotate(3deg) rotateY(360deg)}90%{transform:translateY(4%) rotate(-5deg) rotateY(360deg)}100%{transform:translateY(2%) rotate(-4deg) rotateY(360deg)}}
+@keyframes twinkle{0%,68%,100%{transform:scale(.2) rotate(-30deg);opacity:.13}30%{transform:scale(1.15) rotate(15deg);opacity:1}}
+.free-event #notice{width:min(386px,100% - 32px);border-radius:28px;background:var(--card);overflow:auto;box-shadow:0 28px 90px #02173255}
+.free-event #notice[open]{display:block}
+.free-event #notice::backdrop{background:rgba(8,24,49,.57);backdrop-filter:blur(6px)}
+.eventArt{display:grid;place-items:center;position:relative;height:clamp(112px,23dvh,190px);background:radial-gradient(ellipse at 50% 40%,#fffaf1 0%,#e4f6ff 42%,#c0e4ff 100%);overflow:hidden;isolation:isolate}
+.dark .eventArt{background:radial-gradient(ellipse at 50% 40%,#386eac,#153766 55%,#13273f)}
+.eventArt:before{content:"";position:absolute;inset:-100%;background:repeating-conic-gradient(from -8deg,#fff3 0deg 8deg,transparent 8deg 24deg);mask-image:radial-gradient(closest-side,#000,transparent);z-index:-2}
+.eventArt:after{content:"";position:absolute;inset:60% 0 0;background:linear-gradient(transparent,var(--card));z-index:-1}
+.eventArt .charm{--size:clamp(84px,17dvh,138px);filter:drop-shadow(0 10px 8px #cb76102e)}
+.eventArt .sprinkle{position:absolute;border-radius:3px;animation:drift 3s alternate ease-in-out infinite}
+@keyframes drift{to{translate:0 -8px;rotate:55deg}}
+#closeEvent{display:grid;place-items:center;position:absolute;top:12px;right:12px;width:37px;height:37px;color:var(--ink);background:var(--cloud);border-radius:50%;z-index:2}
+.eventBody{text-align:center;padding:0 22px 23px}
+.eventBody h3{font-size:1.84rem;font-weight:850;letter-spacing:-1px}
+.eventBody h3 span{color:var(--accent)}
+.eventBody p{line-height:1.5;font-size:1rem;color:var(--muted);margin:8px 0 20px}
+.eventBody p b{color:var(--ink)}
+#claim{font-size:1rem;min-height:51px;box-shadow:0 5px 16px #0975df36;background:linear-gradient(110deg,#065ecf,#1384ef);position:relative;overflow:hidden}
+#claim:after{content:"";position:absolute;inset:-60% auto -60% -48%;width:33%;background:linear-gradient(90deg,transparent,#ffffff40,transparent);transform:skew(-24deg);animation:gleam 4s infinite}
+@keyframes gleam{0%,52%{left:-48%}84%,100%{left:130%}}
+.free-event .alertline .charm{--size:38px;margin-right:3px}
+.free-event .alertline{border:1px solid var(--line);padding:11px 13px}
+.free-event .alertline span b{display:block;font-size:1rem}
+.free-event .quick .charm,.free-event nav .charm,.free-event #keyjump .charm{--size:25px}
+.free-event .tag .charm{--size:19px}
+.free-event #keys h2 .charm{--size:38px}
+.free-event #keys .tile{width:52px;height:52px;border-radius:15px}
+.free-event #keys .sub svg{width:16px;height:16px}
+.free-event .keygo{background:var(--active);color:white;padding:10px 14px;border-radius:12px}
+.free-event #keys .row:hover .charm svg{animation-duration:1.8s}
+.free-event #keys:focus{outline:none}
+.free-event #keys .row:nth-child(2){--lag:-.65s}.free-event #keys .row:nth-child(3){--lag:-1.3s}.free-event #keys .row:nth-child(4){--lag:-1.95s}
+@media(max-width:500px){
+.free-event #keys .row{padding:14px 10px;gap:10px}
+.free-event #keys .tile{width:41px;height:44px;border-radius:12px}
+.free-event #keys .charm{--size:38px}
+.free-event .keygo{font-size:.8125rem;padding:11px 9px}
+.free-event #keys .sub{font-size:.8125rem}
+.free-event #keys .copy b{font-size:.93rem}
+}
+@media(max-width:365px){.free-event #keys .row{display:grid;grid-template-columns:45px 1fr}.free-event #keys .keygo{grid-column:1/-1;text-align:center}}
+@media(prefers-reduced-motion:reduce){.free-event .charm *,.free-event .charm:before,.free-event .charm:after,.eventArt .sprinkle,#claim:after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -208,6 +256,23 @@ header{padding-inline:12px}
 <symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-8 9 8v9a2 2 0 0 1-2 2h-5v-8h-4v8H5a2 2 0 0 1-2-2Z"/></symbol>
 <symbol id="bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 6-3 6-3 9h18c0-3-3-3-3-9ZM10 21q2 2 4 0"/></symbol>
 <symbol id="film" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/></symbol>
+<linearGradient id="sunGold" x1="0" y1="0" x2=".78" y2="1"><stop stop-color="#fff8b3"/><stop offset=".22" stop-color="#ffe452"/><stop offset=".55" stop-color="#ffae12"/><stop offset=".79" stop-color="#fff18a"/><stop offset="1" stop-color="#ffa40b"/></linearGradient>
+<linearGradient id="honey"><stop stop-color="#ff980b"/><stop offset=".48" stop-color="#f37807"/><stop offset="1" stop-color="#db570b"/></linearGradient>
+<linearGradient id="facet" x2="0" y2="1"><stop stop-color="#b2faff"/><stop offset=".46" stop-color="#45cdff"/><stop offset="1" stop-color="#2766e8"/></linearGradient>
+<path id="goldShape" fill-rule="evenodd" d="M49 39a22 22 0 1 1 12 12L41 71h-9v9h-9v9H9V76L46 39ZM64 21a8.5 8.5 0 1 0 17 0 8.5 8.5 0 1 0-17 0Z"/>
+<symbol id="premium" viewBox="0 0 100 100">
+<g stroke-linejoin="round" stroke-width="3.7">
+<use href="#goldShape" transform="translate(1 4)" stroke="#b55209" fill="url(#honey)"/>
+<use href="#goldShape" stroke="#f28c09" fill="url(#sunGold)"/>
+</g>
+<path fill="none" d="M12 81v-4l35-35M50 33Q46 15 65 10" stroke="#fffbc1" stroke-width="4"/>
+<path fill="none" d="m18 82 33-33M65 29q13 8 18-6" stroke="#df7d08" stroke-width="3"/>
+<path d="m42 43 11 11" stroke="#cc6300" stroke-width="10"/>
+<path d="m42 41 12 12" stroke="#ffde45" stroke-width="8"/>
+<path d="m41 40 11 11" stroke="#fff6a5" stroke-width="3"/>
+<path d="m61 30 4 7 8 3-8 3-4 7-3-7-8-3 8-3Z" fill="url(#facet)" stroke="#fff9cb" stroke-width="2"/>
+<path d="m61 31 1 9h-10l6-3Z" fill="white" stroke="none"/>
+</symbol>
 </defs></svg>
 <div id="flakes" aria-hidden="true"></div>
 <div class="controls">
@@ -334,20 +399,19 @@ function select(os){
  list.replaceChildren();
  for(const g of os==='ios'?games.slice(0,7):games.slice(7)){
   const el=document.createElement('button');el.className='row';el.setAttribute('aria-haspopup','dialog');
-  el.innerHTML='<img class="cover" alt=""><span class="copy"><b></b><span class="details"><span class="sub">'+icon('calendar')+g.date+'</span>'+(g.preview?'<span class="tag">'+icon('pic')+'Xem ảnh</span>':g===games[7]?'<span class="tag">'+icon('key')+'Key riêng</span>':'')+'</span></span><span class="download">'+icon('cloud')+'</span>';
+  el.innerHTML='<img class="cover" alt=""><span class="copy"><b></b><span class="details"><span class="sub">'+icon('calendar')+g.date+'</span>'+(g.preview?'<span class="tag">'+icon('pic')+'Xem ảnh</span>':g===games[7]?'<span class="tag">'+(EVENT_FREE_KEY?charm+'Free Key V10':icon('key')+'Key riêng')+'</span>':'')+'</span></span><span class="download">'+icon('cloud')+'</span>';
   el.querySelector('img').src=images[os];el.querySelector('b').textContent=g.name;
   el.onclick=()=>showGame(g,os);list.append(el)
  }
 }
 all('[data-os]').forEach(b=>b.onclick=()=>select(b.dataset.os));
-select('ios');
 $('#showmenu').onclick=()=>menu.showModal();
 all('nav a').forEach(a=>a.onclick=()=>{if(a.dataset.tab)select(a.dataset.tab);menu.close()});
 $('#androidGuide').onclick=()=>showGame(games[7],'android');
 $('.portrait').onclick=()=>{$('#zoom img').src=$('.face').src;zoom.showModal()};
 all('dialog').forEach(d=>{
  d.querySelector('[data-close]').onclick=()=>d.close();
- d.onclick=e=>{if(e.target===d&&!(d.id==='notice'&&$('#understood').disabled)){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}
+ d.onclick=e=>{if(e.target===d&&!(d.id==='notice'&&$('#understood')?.disabled)){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}
 });
 const notice=$('#notice'),readBtn=$('#understood'),guide=$('#guide');
 function showNotices(first=false){
@@ -363,7 +427,7 @@ function showNotices(first=false){
   if(!left)clearInterval(timer);
  },1000);
 }
-notice.addEventListener('cancel',e=>{if(readBtn.disabled)e.preventDefault()});
+notice.addEventListener('cancel',e=>{if(!EVENT_FREE_KEY&&readBtn.disabled)e.preventDefault()});
 all('[data-notice]').forEach(b=>b.onclick=()=>showNotices());
 all('[data-guide]').forEach(b=>b.onclick=()=>{if(menu.open)menu.close();guide.showModal()});
 $('#guideJump').onclick=()=>guide.close();
@@ -469,12 +533,65 @@ function setRequirements(game,os){
  if(game===games[12])$('#note').textContent='Cập nhật 08/12/2026 · Đã sửa lỗi văng và thêm auto cho nhiều tướng. Bản này có tính năng bug ván, không nên lạm dụng. Bạn có thể cài đè bản mới lên bản cũ.';
  if(v10){
   $('#note').innerHTML='Cần cài <strong>Liên Quân gốc</strong> trên máy. ESP V10 <strong>dùng key riêng</strong>. Chọn “Lấy key V10 miễn phí” bên dưới để lấy mã.';
+  if(EVENT_FREE_KEY)$('#note').innerHTML='Cần cài <strong>Liên Quân gốc</strong> trên máy. ESP V10 <strong>dùng key riêng</strong>. Chọn “Free Key Android V10” bên dưới để nhận.';
   loadMovie();
  }
  updateDownload();
 }
-showNotices(true);
+const EVENT_FREE_KEY = true;
+const charm='<i class="charm" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#premium"/></svg><i class="glint"></i></i>';
+function jumpToKeys(e){
+ e.preventDefault();
+ const dlg=e.currentTarget.closest('dialog');
+ if(dlg?.open)dlg.close();
+ const keys=$('#keys');
+ keys.tabIndex=-1;
+ requestAnimationFrame(()=>{
+  keys.focus({preventScroll:true});
+  keys.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
+ });
+}
+function enableEvent(){
+ document.body.classList.add('free-event');
+ notice.innerHTML='<div class="eventArt">'+charm+'<button data-close id="closeEvent" aria-label="Đóng sự kiện">'+icon('cross')+'</button></div><div class="eventBody"><h3 id="noticeTitle">Event <span>Free Key</span></h3><p><b>Ấn vào nhận luôn, không cần get key!</b><br>Chọn đúng phiên bản iOS hoặc Android.</p><a href="#keys" class="action" id="claim">Ấn vào đây để nhận</a></div>';
+ notice.querySelector('[data-close]').onclick=()=>notice.close();
+ const colors=['#59affb','#ffa93d','#9c92ff','#00c9b0'];
+ for(let j=0;j<20;j++){
+  let bit=document.createElement('i');
+  bit.className='sprinkle';
+  bit.style.cssText='left:'+(j%2?72+(j*17%25):3+(j*17%25))+'%;top:'+(10+j*29%74)+'%;width:'+(4+j%3)+'px;height:'+(6+j%7)+'px;background:'+colors[j%4]+';transform:rotate('+j*63+'deg);animation-delay:-'+(j*.34)+'s;opacity:.8';
+  $('.eventArt').append(bit);
+ }
+ $('#claim').onclick=jumpToKeys;
+ const banner=$('.alertline');
+ banner.setAttribute('aria-label','Event Free Key · Ấn vào đây để nhận');
+ banner.innerHTML=charm+'<span><b>Event Free Key</b>Ấn vào đây để nhận</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+ banner.onclick=jumpToKeys;
+ $('nav [data-notice]').hidden=true;
+ const navKey=$('nav a[href="#keys"]');
+ navKey.innerHTML=charm+'Free Key';
+ navKey.onclick=jumpToKeys;
+ $('nav [data-guide]').hidden=true;
+ const shortcut=$('.helpbar [data-guide]');
+ shortcut.innerHTML=charm+'Free Key';
+ shortcut.onclick=jumpToKeys;
+ $('#keys h2').innerHTML=charm+'Free Key';
+ const labels=['iOS','Android V10','Android','Android khác'];
+ const hints=['Tất cả phiên bản iOS','Riêng ESP V10','V9, V8, V6, V3 và V2','Link Android bổ sung'];
+ all('#keys .row').forEach((row,i)=>{
+  row.querySelector('.tile').innerHTML=charm;
+  row.querySelector('b').textContent='Free Key '+labels[i];
+  row.querySelector('.sub').innerHTML=icon(i?'robot':'apple')+hints[i];
+  row.querySelector('.keygo').textContent='Nhận ngay';
+  row.onclick=null;
+ });
+ $('#keyjump').innerHTML=charm+'Free Key Android V10';
+ notice.showModal();
+}
+if(EVENT_FREE_KEY)enableEvent();else showNotices(true);
 
+
+select('ios');
 function clock(){
  let t=new Date(),h=t.getHours();
  $('#greeting').textContent=h<5?'Chào đêm khuya':h<12?'Chào buổi sáng':h<18?'Chào buổi chiều':'Chào buổi tối';
